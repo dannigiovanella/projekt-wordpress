@@ -100,3 +100,91 @@ add_action( 'wp_enqueue_scripts', 'nightmare_cafe_enqueue_assets' );
 
 
 
+// SIDOPANEL OCH WIDGETS
+
+// Widgetområde för restaurangens information
+function nightmare_cafe_widgets_init() {
+
+    // Skapar en widgetplats som kan fyllas med innehåll i admingränssnitt
+    register_sidebar( array(
+
+        // Namn på widgetområdet som visas i WordPress admin
+        'name' => __( 'Sidfot - Restaurangen', 'nightmare-cafe' ),
+
+        // Unikt id som används för att koppla widgetområdet till temat
+        'id' => 'footer-about',
+
+        // Beskrivning av vad widgetområdet används till
+        'description' => __( 'Information och presentation av restaurangen i sidfoten.', 'nightmare-cafe' ),
+
+        // HTML som läggs före varje widget
+        'before_widget' => '<section id="%1$s" class="footer-widget %2$s">',
+
+        // HTML som avslutar varje widget
+        'after_widget' => '</section>',
+
+        // HTML som läggs före widgetens rubrik
+        'before_title' => '<h2 class="footer-widget-title">',
+
+        // HTML som avslutar widgetens rubrik
+        'after_title' => '</h2>',
+    ) );
+
+
+    // Widgetområde för restaurangens kontaktuppgifter
+    register_sidebar( array(
+
+        // Namn på widgetområdet som visas i WordPress admin
+        'name' => __( 'Sidfot - Kontakt', 'nightmare-cafe' ),
+
+        // Unikt id som används för att koppla widgetområdet till temat
+        'id' => 'footer-contact',
+
+        // Beskrivning av vad widgetområdet används till
+        'description' => __( 'Kontaktuppgifter och öppettider i sidfoten.', 'nightmare-cafe' ),
+
+        // HTML som läggs före varje widget
+        'before_widget' => '<section id="%1$s" class="footer-widget %2$s">',
+
+        // HTML som avslutar varje widget
+        'after_widget' => '</section>',
+
+        // HTML som läggs före widgetens rubrik
+        'before_title' => '<h2 class="footer-widget-title">',
+
+        // HTML som avslutar widgetens rubrik
+        'after_title' => '</h2>',
+    ) );
+
+
+    // Widgetområde för övrig information och länkar
+    register_sidebar( array(
+
+        // Namn på widgetområdet som visas i WordPress admin
+        'name' => __( 'Sidfot - Information', 'nightmare-cafe' ),
+
+        // Unikt id som används för att koppla widgetområdet till temat
+        'id' => 'footer-info',
+
+        // Beskrivning av vad widgetområdet används till
+        'description' => __( 'Övrig information och länkar i sidfoten.', 'nightmare-cafe' ),
+
+        // HTML som läggs före varje widget
+        'before_widget' => '<section id="%1$s" class="footer-widget %2$s">',
+
+        // HTML som avslutar varje widget
+        'after_widget' => '</section>',
+
+        // HTML som läggs före widgetens rubrik
+        'before_title' => '<h2 class="footer-widget-title">',
+
+        // HTML som avslutar widgetens rubrik
+        'after_title' => '</h2>',
+    ) );
+}
+
+// Kopplar funktionen till widgets_init. då registreras widgetområdet när wordpress laddar widgets
+add_action( 'widgets_init', 'nightmare_cafe_widgets_init' );
+
+
+
