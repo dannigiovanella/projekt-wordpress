@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<ruleset name="Nightmare Cafe">
+    <description>
+        WordPress Coding Standards for the Nightmare Café theme.
+    </description>
+
+    <!-- Begränsar kodkontrollen till temats filer -->
+    <file>nightmare-cafe-theme</file>
+
+    <!-- Använder WordPress officiella kodstandard -->
+    <rule ref="WordPress"/>
+
+    <!-- Anger vilken PHP-version projektet använder -->
+    <config name="testVersion" value="8.2-"/>
+
+    <!-- Visar färger och kortfattad information i terminalen -->
+    <arg name="colors"/>
+    <arg value="sp"/>
+</ruleset>

@@ -1,64 +1,74 @@
-<!--HEADER MED LOGOTYP OCH NAVIGERING-->
+<?php
+/**
+ * Header med logotyp och navigering.
+ * Innehåller webbplatsens grundläggande HTML-struktur och huvudmeny.
+ *
+ * @package NightmareCafe
+ */
+
+?>
 
 <!DOCTYPE html>
 
-<!--Hämtar språkinställningar från WordPress-->
+<!--Hämtar språkinställningar från WordPress.-->
 <html <?php language_attributes(); ?>>
 
 <head>
-    <!--Hämtar  teckenkodning från WordPress-->
-    <meta charset="<?php bloginfo('charset'); ?>">
+	<!--Hämtar  teckenkodning från WordPress.-->
+	<meta charset="<?php bloginfo( 'charset' ); ?>">
 
-     <!-- Gör webbplatsen anpassningsbar till olika skärmstorlekar -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<!-- Gör webbplatsen anpassningsbar till olika skärmstorlekar. -->
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <?php
-    // wp_head() gör det möjligt för WordPress och tillägg att lägga till ex stilmallar, script och annat
-    wp_head();
-    ?>
+	<?php
+	// wp_head() gör det möjligt för WordPress och tillägg att lägga till ex stilmallar, script och annat.
+	wp_head();
+	?>
 </head>
 
-<!--body_class() lägger automatiskt till CSS-klasser beroende på vilken typ av sida som visas -->
+<!--body_class() lägger automatiskt till CSS-klasser beroende på vilken typ av sida som visas. -->
 
 <body <?php body_class(); ?>>
 
-    <?php
-    // wp_body_open() ger WordPress och tillägg möjlighet att lägga till innehåll när body öppnats
-    wp_body_open();
-    ?>
+	<?php
+	// wp_body_open() ger WordPress och tillägg möjlighet att lägga till innehåll när body öppnats.
+	wp_body_open();
+	?>
 
-    <!--Header med logo och navigatonsmeny-->
-    <header class="site-header">
+	<!--Header med logo och navigatonsmeny.-->
+	<header class="site-header">
 
-        <!--Logo med länk till startsida-->
-        <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="site-logo">
+		<!--Logo med länk till startsida.-->
+		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="site-logo">
 
-            <!--Hämtar webbplatsens namn från Wordpress-inställningarna-->
-            <?php echo esc_html( get_bloginfo( 'name' ) ); ?>
+			<!--Hämtar webbplatsens namn från Wordpress-inställningarna.-->
+			<?php echo esc_html( get_bloginfo( 'name' ) ); ?>
 
-        </a>
+		</a>
 
-        <!--Navigeringsmeny-->
-        <nav class="site-nav" aria-label="Huvudmeny">
+		<!--Navigeringsmeny.-->
+		<nav class="site-nav" aria-label="Huvudmeny">
 
-            <?php
-            // Visar menyn som har menyplatsen main-menu
-            // Menyn skapas och hanteras med WordPress adminpanel
-            wp_nav_menu( array(
+			<?php
+			// Visar menyn som har menyplatsen main-menu.
+			// Menyn skapas och hanteras med WordPress adminpanel.
+			wp_nav_menu(
+				array(
 
-                // Anger vilken  menyplats som ska visas
-                'theme_location' => 'main-menu',
+					// Anger vilken  menyplats som ska visas.
+					'theme_location' => 'main-menu',
 
-                //  Tar bort WordPress standardbehållare runt menyn
-                'container' => false,
-
-
-                // Visas om ingen meny har tilldelats menyplatsen
-                'fallback_cb' => false,
-            ) );
-            ?>
-
-        </nav>
+					// Tar bort WordPress standardbehållare runt menyn.
+					'container'      => false,
 
 
-    </header>
+					// Visas om ingen meny har tilldelats menyplatsen.
+					'fallback_cb'    => false,
+				)
+			);
+			?>
+
+		</nav>
+
+
+	</header>

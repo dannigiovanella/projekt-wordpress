@@ -1,1 +1,8 @@
 .env
+
+
+# Composer dependencies
+/vendor/
+
+# Visual Studio Code
+.vscode/
