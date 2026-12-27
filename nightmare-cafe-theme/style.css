@@ -1,0 +1,27 @@
+/* INFO OM TEMAT - METADATA */
+/*
+Theme Name: Nightmare Café
+Theme URI: 
+Author: Daniela Giovanella
+Description: A custom WordPress theme for Nightmare Café, a fictional 1980s horror-inspired American diner
+Version: 1.0.0
+Text Domain: nightmare-cafe
+*/
+
+
+
+/* CSS VARIABLER */
+
+    /* FÄRGPALETT */
+:root {
+    --color-midnight: #171416;
+    --color-burgundy: #541F2B;
+    --color-slasher-red: #B8323C;
+    --color-vintage-cream: #F1E5D0;
+    --color-dusty-rose: #A66A70;
+    --color-vintage-chrome: #A7A2A0;
+
+    /* TYPSNITT */
+    --font-heading: 'Bebas Neue', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+}
