@@ -24,7 +24,7 @@ get_header();
 	get_template_part( 'template-parts/home-cards' );
 
 	// Hämtar och visar de senaste nyheterna.
-	get_template_part( 'template-parts/latest-news' );
+	get_template_part( 'template-parts/latest-updates' );
 	?>
 	
 </main>
