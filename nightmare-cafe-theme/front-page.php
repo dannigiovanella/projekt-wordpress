@@ -1,9 +1,7 @@
 <?php
 /**
  * Mall för Nightmare Cafés startsida.
- * Hämtar och visar det redigerbara innehållet från startsidan i Wordprss.
- * Startsidan byggs med blockredigeraren, där sektionerna hero, introduktion
- * och infocard hanteras som block i WordPress. (EVENTUELLT ÄNDRA OM DET INTE SER BRA UT)
+ * Hämtar och visar startsidans olika sektioner genom separata templates.
  *
  * @package NightmareCafe
  */
@@ -16,20 +14,19 @@ get_header();
 <main class="site-main">
 
 	<?php
-	// Kontrollerar om WordPress har innehåll att visa.
-	if ( have_posts() ) :
+	// Hämtar och visar startsidans hero-sektion.
+	get_template_part( 'template-parts/hero' );
 
-		// Hämtar det redigerbara innehållet från startsidan i Wordpress.
-		while ( have_posts() ) :
-			the_post();
+	// Hämtar och visar introduktionssektionen.
+	get_template_part( 'template-parts/intro' );
 
-			// Visar innehållet som har skapats i WordPress blockredigerare.
-			the_content();
+	// Hämtar och visar startsidans informationskort.
+	get_template_part( 'template-parts/home-cards' );
 
-		endwhile;
-	endif;
+	// Hämtar och visar de senaste nyheterna.
+	get_template_part( 'template-parts/latest-news' );
 	?>
-
+	
 </main>
 
 <?php
