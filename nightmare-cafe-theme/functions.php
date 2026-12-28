@@ -180,3 +180,4 @@ function nightmare_cafe_widgets_init() {
 
 // Kopplar funktionen till widgets_init. då registreras widgetområdet när WordPress laddar widgets.
 add_action( 'widgets_init', 'nightmare_cafe_widgets_init' );
+
