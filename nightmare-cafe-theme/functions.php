@@ -181,3 +181,34 @@ function nightmare_cafe_widgets_init() {
 // Kopplar funktionen till widgets_init. då registreras widgetområdet när WordPress laddar widgets.
 add_action( 'widgets_init', 'nightmare_cafe_widgets_init' );
 
+
+/**
+ * Hämtar introduktionstext från en separat WordPress-sida.
+ *
+ * Funktionen använder sidans slug för att hitta rätt innehåll.
+ * Innehållet bearbetas med WordPress innehållsfilter och kontrolleras innan det isas.
+ *
+ * @param string $page_slug Sluggen för sidan som innehåller introduktionen.
+ * @return string Introduktionens bearbetade innehåll eller en tom sträng.
+ */
+function nightmare_cafe_get_page_intro( $page_slug ) {
+
+	// Hämtar WordPress sidan med dess slug.
+	$intro_page = get_page_by_path( $page_slug );
+
+	// Kontrollerar om sidan inte hittats eller är publicerad.
+	if ( ! $intro_page || 'publish' !== $intro_page->post_status ) {
+		return '';
+	}
+
+	// Hämtar  innehåll.
+	$intro_content = $intro_page->post_content;
+
+		// Bearbetar innehållet med WordPress innehållsfilter the_content.
+		// Filtret hanterar bla. block och formatering.
+		$intro_content = apply_filters( 'the_content', $intro_content );
+
+		// Skriver ut det bearbetade innehållet på sidan.
+		// wp_kses_post() kontrollerar att HTML-koden är säker att skriva ut.
+		echo wp_kses_post( $intro_content );
+}

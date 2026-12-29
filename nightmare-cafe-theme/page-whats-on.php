@@ -46,6 +46,25 @@ $events_query = new WP_Query(
 		<h1>What's On</h1>
 
 		<?php
+		// Hämtar sidans introtext från WordPress med dess slug.
+		$intro_content = nightmare_cafe_get_page_intro( 'whats-on-intro' );
+
+		// Kontrollerar om det inte finns något innehålla att visa.
+		if ( ! empty( $intro_content ) ) :
+			?>
+
+		<!-- Intrsektion. -->
+		<section class="intro-section">
+
+			<!-- Visar introts innehåll. -->
+			<!-- wp_kses_post() kontrollerar att HTML-koden är säker att skriva ut. -->
+			<?php echo wp_kses_post( $intro_content ); ?>
+
+		</section>
+
+	<?php endif; ?>
+
+		<?php
 		// Kontrollerar om frågan innehåller några event.
 		if ( $events_query->have_posts() ) :
 
@@ -55,42 +74,42 @@ $events_query = new WP_Query(
 				?>
 
 			<!-- Card för ett event. -->
-            <article class="event-card">
+			<article class="event-card">
 
 				<?php
 				// Kontrollerar om eventet har en featured bild.
 				if ( has_post_thumbnail() ) :
 					?>
 
-		        <!-- Visar eventets bild, med medelstor storlek. -->
-		        <div class="event-image">
+				<!-- Visar eventets bild, med medelstor storlek. -->
+				<div class="event-image">
 						<?php the_post_thumbnail( 'medium' ); ?>
-		        </div>
+				</div>
 
 				<?php endif; ?>
 
-	            <!-- Innehåller eventets information. -->
-	            <div class="event-content">
+				<!-- Innehåller eventets information. -->
+				<div class="event-content">
 
-		        <!-- Visar eventets rubrik. -->
-		        <h2><?php the_title(); ?></h2>
+				<!-- Visar eventets rubrik. -->
+				<h2><?php the_title(); ?></h2>
 
-		        <!-- Visar eventets publiceringsdatum. -->
-		        <p class="event-date">
+				<!-- Visar eventets publiceringsdatum. -->
+				<p class="event-date">
 				<?php echo esc_html( get_the_date( 'F j, Y' ) ); ?>
-		        </p>
+				</p>
 
-		        <!-- Visar sammanfattning av eventet. -->
-		        <div class="event-excerpt">
+				<!-- Visar sammanfattning av eventet. -->
+				<div class="event-excerpt">
 				<?php the_excerpt(); ?>
-		        </div>
+				</div>
 
-		        <!-- Länk till hela inlägget för eventet. -->
-		        <a href="<?php echo esc_url( get_permalink() ); ?>" class="text-link">Learn More</a>
+				<!-- Länk till hela inlägget för eventet. -->
+				<a href="<?php echo esc_url( get_permalink() ); ?>" class="text-link">Learn More</a>
 
-	            </div>
+				</div>
 
-            </article>
+			</article>
 
 				<?php
 			endwhile;
