@@ -208,7 +208,23 @@ function nightmare_cafe_get_page_intro( $page_slug ) {
 		// Filtret hanterar bla. block och formatering.
 		$intro_content = apply_filters( 'the_content', $intro_content );
 
-		// Skriver ut det bearbetade innehållet på sidan.
+		// Returnerar det bearbetade innehållet på sidan.
 		// wp_kses_post() kontrollerar att HTML-koden är säker att skriva ut.
-		echo wp_kses_post( $intro_content );
+		return wp_kses_post( $intro_content );
 }
+
+
+
+/**
+ * Aktiverar utdragsfältet/exerpt för vanliga WordPress-sidor.
+ *
+ * Gör att kortare sammanfattningar kan hämtas och visas på andra delar av webbplatsen.
+ */
+function nightmare_cafe_add_page_excerpt() {
+
+    // Lägger till stöd för utdrag på WordPress-sidor.
+    add_post_type_support( 'page', 'excerpt' );
+}
+
+// Kör funktionen.
+add_action( 'init', 'nightmare_cafe_add_page_excerpt' );
