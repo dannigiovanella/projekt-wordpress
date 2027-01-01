@@ -1,0 +1,120 @@
+/*
+ * Grundläggande styling för webbplatsen
+ */
+
+/* DM Sans – används för brödtext. */
+@font-face {
+    font-family: 'DM Sans';
+    src: url('../fonts/dm-sans/DMSans-VariableFont_opsz,wght.ttf') format('truetype');
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+/* Bebas Neue – används för webbplatsens rubriker. */
+@font-face {
+    font-family: 'Bebas Neue';
+    src: url('../fonts/bebas-neue/BebasNeue-Regular.ttf') format('truetype');
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+/* Färgvariabler sför färgpalletten */
+:root {
+    --color-midnight-black: #171416;
+    --color-deep-burgundy: #541F2B;
+    --color-slasher-red: #B8323C;
+    --color-vintage-cream: #F1E5D0;
+    --color-dusty-rose: #A66A70;
+    --color-vintage-chrome: #A7A2A0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* Grundinställningar för hela webbplatsen. */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Grundläggande utseende.  */
+body {
+    margin: 0;
+    background-color: var(--color-midnight-black);
+    color: var(--color-vintage-cream);
+    font-family: 'DM Sans', Arial, Helvetica, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/*
+ * Typografi för Nightmare Café.
+ *
+ * Rubriker använder Bebas Neue och brödtext använder DM Sans.
+ * Storlekarna utgår från den grafiska profilen.
+ */
+
+h1,
+h2,
+h3 {
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    line-height: 1.2;
+}
+
+/* Huvudrubriker. */
+h1 {
+    color: var(--color-slasher-red);
+    font-size: 3.3rem;
+}
+
+h2 {
+    color: var(--color-slasher-red);
+    font-size: 2.7rem;
+}
+
+h3 {
+    color: var(--color-slasher-red);
+    font-size: 1.6rem;
+}
+
+
+/* Tar bort standardmarginalen */
+p {
+    margin-top: 0;
+}
+
+
+/* Länkar */
+a {
+    color: var(--color-vintage-cream);
+    text-decoration: none;
+}
+
+/* Hovereffekt över länkar */
+a:hover {
+    color: var(--color-slasher-red);
+}
+
+
+
+/* MINDRE SKÄRMAR*/
+
+/*MOBIL*/
+@media (max-width: 700px) {
+
+    /* Anpassar rubrikstorlekarna för mindre skärmar. */
+
+    h1 {
+        font-size: 2.6rem;
+    }
+
+    h2 {
+        font-size: 1.6rem;
+    }
+
+    h3 {
+        font-size: 1.3rem;
+    }
+}
