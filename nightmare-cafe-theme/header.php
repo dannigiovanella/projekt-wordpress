@@ -35,6 +35,11 @@
 	wp_body_open();
 	?>
 
+	<!-- Tillgänglighet. Länk som gör det möjligt att hoppa direkt till huvudinnehållet. (LÄGG TILL KLASS FÖR DETTTA PÅ SIDMALLARNAS MAIN!) -->
+	<a class="skip-link screen-reader-text" href="#main-content">
+    Skip to content
+	</a>
+
 	<!--Header med logo och navigatonsmeny.-->
 	<header class="site-header">
 
