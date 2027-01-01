@@ -37,7 +37,7 @@
 
 	<!-- Tillgänglighet. Länk som gör det möjligt att hoppa direkt till huvudinnehållet. (LÄGG TILL KLASS FÖR DETTTA PÅ SIDMALLARNAS MAIN!) -->
 	<a class="skip-link screen-reader-text" href="#main-content">
-    Skip to content
+	Skip to content
 	</a>
 
 	<!--Header med logo och navigatonsmeny.-->
@@ -51,8 +51,31 @@
 
 		</a>
 
-		<!--Navigeringsmeny.-->
-		<nav class="site-nav" aria-label="Huvudmeny">
+		<!-- Knapp som öppnar och stänger mobilmenyn.
+			Aria används för tillgänglighet -->
+	<button
+		class="menu-toggle"
+		type="button"
+		aria-label="Open menu"
+		aria-controls="primary-navigation"
+		aria-expanded="false"
+	>
+		<!-- Tre streck som bildar hamburgarikonen.
+		Aria används för tillgänglighet -->
+		<span class="menu-toggle-icon" aria-hidden="true">
+			<span></span>
+			<span></span>
+			<span></span>
+		</span>
+	</button>
+
+	<!-- Navigeringsmeny som hämtas från WordPress.
+	Aria används för tillgänglighet -->
+	<nav
+		class="site-nav"
+		id="primary-navigation"
+		aria-label="Main navigation"
+	>
 
 			<?php
 			// Visar menyn som har menyplatsen main-menu.

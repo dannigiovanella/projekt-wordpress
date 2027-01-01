@@ -97,9 +97,154 @@ a:hover {
     color: var(--color-slasher-red);
 }
 
+/* /////////  NAVIGERINGSMENY ///////////////*/
+
+
+/*
+ * HEADER
+ *
+ * Flexbox placerar logotypen till vänster
+ * och navigeringsmenyn till höger.
+ */
+
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 5%;
+    background-color: var(--color-midnight-black);
+    border-bottom: 1px solid var(--color-deep-burgundy);
+}
+
+/* Logotypen i headern. */
+.site-logo {
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: 2.5rem;
+    color: var(--color-slasher-red);
+    letter-spacing: 0.08em;
+    line-height: 1;
+}
+
+/* Navigeringsmenyn. */
+.site-nav ul {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Länkarna i navigeringsmenyn. */
+.site-nav a {
+    font-family: 'DM Sans', Arial, Helvetica, sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-vintage-cream);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: color 0.2s ease;
+}
+
+/* Hovereffekt på menylänkarna. */
+.site-nav a:hover {
+    color: var(--color-slasher-red);
+}
+
+/* Mobilknappen visas inte på desktop. */
+.menu-toggle {
+    display: none;
+}
+
+/* Markerar aktuell sida. */
+.site-nav .current-menu-item > a {
+    text-decoration: underline;
+    text-decoration-color: var(--color-slasher-red);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+}
+
 
 
 /* MINDRE SKÄRMAR*/
+
+/*ANPASSAD STORLEK EFTER NAVMENY*/
+@media (max-width: 900px) {
+
+    /*HEADER OCH NAVMENY*/
+    .site-header {
+        position: relative;
+        padding: 1.2rem 5%;
+    }
+
+    /* mindre logo. */
+    .site-logo {
+        font-size: 2rem;
+    }
+
+    /* Hamburgarknappen visas. */
+    .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.8rem;
+        height: 2.8rem;
+        padding: 0;
+        border: 1px solid var(--color-vintage-chrome);
+        border-radius: 0.3rem;
+        background: transparent;
+        cursor: pointer;
+    }
+
+    /* Container för dom tre strecken. */
+    .menu-toggle-icon {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        width: 1.4rem;
+    }
+
+    /* Strecken i hamburgarikonen. */
+    .menu-toggle-icon span {
+        display: block;
+        width: 100%;
+        height: 2px;
+        background-color: var(--color-vintage-cream);
+    }
+
+    /* Navigeringen är dold från början */
+    .site-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 10;
+        padding: 1rem 5%;
+        background-color: var(--color-deep-burgundy);
+        border-bottom: 1px solid var(--color-slasher-red);
+    }
+
+
+    /* Visar navigeringen när menyn öppnas. */
+    .site-nav.is-open {
+        display: block;
+    }
+
+    /* Menylänkarna läggs vertikalt. */
+    .site-nav ul {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    /* Gör varje menylänk lättare att trycka på. */
+    .site-nav a {
+        display: block;
+        padding: 0.8rem 0;
+    }
+}
+
 
 /*MOBIL*/
 @media (max-width: 700px) {
@@ -118,3 +263,4 @@ a:hover {
         font-size: 1.3rem;
     }
 }
+
