@@ -10,16 +10,17 @@
 
 <footer class="site-footer">
 
-	<!-- Logo som länkar till startsidan. -->
+
+	<!-- Container för tre widgetområden -->
+	<div class="footer-container">
+
+		<!-- Logo som länkar till startsidan. -->
 	<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="site-logo footer-logo">
 
 		<!-- Hämtar webbplatsnamnet från WordPress inställningarna. -->
 		<?php echo esc_html( get_bloginfo( 'name' ) ); ?>
 
 	</a>
-
-	<!-- Container för tre widgetområden -->
-	<div class="footer-container">
 
 	<?php
 	// Kontrollerar om widgetområdet för restauranginformation innehåller widgets.
