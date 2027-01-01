@@ -104,7 +104,10 @@ function nightmare_cafe_widgets_init() {
 		array(
 
 			// Namn på widgetområdet som visas i WordPress admin.
-			'id'            => 'footer-about',
+			'name'          => __( 'Sidfot - Opening hours', 'nightmare-cafe' ),
+
+			// Unikt id som används för att koppla widgetområdet till temat.
+			'id'            => 'footer-opening-hours',
 
 			// Beskrivning av vad widgetområdet används till.
 			'description'   => __( 'Information och presentation av restaurangen i sidfoten.', 'nightmare-cafe' ),
@@ -128,7 +131,7 @@ function nightmare_cafe_widgets_init() {
 		array(
 
 			// Namn på widgetområdet som visas i WordPress admin.
-			'name'          => __( 'Sidfot - Kontakt', 'nightmare-cafe' ),
+			'name'          => __( 'Sidfot - Contact', 'nightmare-cafe' ),
 
 			// Unikt id som används för att koppla widgetområdet till temat.
 			'id'            => 'footer-contact',
@@ -155,7 +158,7 @@ function nightmare_cafe_widgets_init() {
 		array(
 
 			// Namn på widgetområdet som visas i WordPress admin.
-			'name'          => __( 'Sidfot - Restaurangen', 'nightmare-cafe' ),
+			'name'          => __( 'Sidfot - Info', 'nightmare-cafe' ),
 
 			// Unikt id som används för att koppla widgetområdet till temat.
 			'id'            => 'footer-info',
@@ -222,8 +225,8 @@ function nightmare_cafe_get_page_intro( $page_slug ) {
  */
 function nightmare_cafe_add_page_excerpt() {
 
-    // Lägger till stöd för utdrag på WordPress-sidor.
-    add_post_type_support( 'page', 'excerpt' );
+	// Lägger till stöd för utdrag på WordPress-sidor.
+	add_post_type_support( 'page', 'excerpt' );
 }
 
 // Kör funktionen.
